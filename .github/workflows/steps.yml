@@ -1,0 +1,14 @@
+name: step-logs
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  multi-step:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step one
+        run: for i in $(seq 1 5); do echo "step-one line $i"; done
+      - name: Step two
+        run: for i in $(seq 1 5); do echo "step-two line $i"; done
+      - name: Step three
+        run: echo "step-three done"
