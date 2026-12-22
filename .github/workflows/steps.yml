@@ -2,6 +2,7 @@ name: step-logs
 on:
   workflow_dispatch:
   push:
+  pull_request:
 jobs:
   multi-step:
     runs-on: ubuntu-latest
@@ -12,3 +13,7 @@ jobs:
         run: for i in $(seq 1 5); do echo "step-two line $i"; done
       - name: Step three
         run: echo "step-three done"
+      - name: Write job summary
+        run: |
+          echo "### Hello from step-logs" >> "$GITHUB_STEP_SUMMARY"
+          echo "Run ${{ github.run_id }} on \`${{ github.ref_name }}\`" >> "$GITHUB_STEP_SUMMARY"
