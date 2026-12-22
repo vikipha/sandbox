@@ -1,0 +1,19 @@
+name: Approval demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Building..."
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://github.com/vikipha/sandbox
+    steps:
+      - run: echo "Deploying to production"
